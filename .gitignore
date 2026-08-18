@@ -1,0 +1,26 @@
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# app data: database, cached API payloads, generated reports
+backend/var/
+*.db
+*.db-wal
+*.db-shm
+
+# secrets
+.env
+backend/.env
+
+# node / frontend build
+node_modules/
+frontend/dist/
+
+# editors / os
+.DS_Store
+.idea/
+.vscode/

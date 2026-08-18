@@ -1,0 +1,261 @@
+{
+  "scoring": {
+    "weights": {
+      "pictures": 0.20,
+      "content": 0.20,
+      "communication": 0.25,
+      "pricing": 0.35
+    },
+    "priority": {
+      "gap_weight": 0.65,
+      "volume_weight": 0.35,
+      "volume_saturation_reviews": 400,
+      "min_reviews_for_priority": 8
+    },
+    "tier_thresholds": {
+      "A": 70,
+      "B": 50,
+      "C": 30
+    },
+    "low_signal": {
+      "max_reviews": 8,
+      "note": "Properties at or below this review count are forced to Tier D (too little signal to prioritise), regardless of computed priority."
+    },
+    "flag_risk": {
+      "max_reviews": 15,
+      "max_rating": 3.2,
+      "requires_fraud_keyword": true
+    },
+    "delta_thresholds": {
+      "rating": 0.2,
+      "review_count_pct": 0.15
+    }
+  },
+  "discovery": {
+    "query_templates": [
+      "hotels in {location}",
+      "resorts in {location}",
+      "guest house in {location}",
+      "service apartments in {location}",
+      "budget hotels {location}",
+      "beach resort {location}",
+      "lodge in {location}",
+      "boutique hotel {location}",
+      "business hotel {location}",
+      "homestay {location}",
+      "hotels near {location}",
+      "banquet hotel {location}"
+    ],
+    "max_query_variants": 12,
+    "min_query_variants": 8,
+    "max_pages_per_query": 3,
+    "default_radius_m": 8000,
+    "cache_ttl_days": 7,
+    "dedupe": {
+      "coord_meters": 150,
+      "name_similarity": 0.82
+    },
+    "requests_per_second": 4.0,
+    "max_retries": 4
+  },
+  "exclusions": {
+    "villa_filter_enabled": true,
+    "name_keywords": [
+      "villa",
+      "vacation home",
+      "vacation rental",
+      "holiday home",
+      "holiday house",
+      "farm house",
+      "farmhouse",
+      "beach house rental"
+    ],
+    "place_types": [
+      "vacation_rental_agency",
+      "campground",
+      "rv_park",
+      "cottage"
+    ],
+    "extra_keywords": []
+  },
+  "complaint_keywords": {
+    "cleanliness": [
+      "dirty", "unclean", "not clean", "filthy", "smell", "smelly", "stinks",
+      "bedbug", "bed bug", "cockroach", "insects", "mould", "mold", "stained",
+      "hair in", "toilet was dirty", "unhygienic",
+      "sutham illai", "sutham illa", "asingam", "asuthamana", "sutham kidaiyathu",
+      "சுத்தம் இல்லை", "அசிங்கம்"
+    ],
+    "staff": [
+      "rude", "unhelpful", "arrogant", "no response", "ignored", "misbehave",
+      "misbehaved", "bad service", "poor service", "staff was rude",
+      "manager rude", "unprofessional",
+      "staff mosam", "sariyaana pathil illai", "pesave illai", "mariyathai illai",
+      "மோசமான சேவை", "மரியாதை இல்லை"
+    ],
+    "maintenance": [
+      "broken", "not working", "leaking", "leakage", "no hot water",
+      "no water", "power cut", "ac not working", "a/c not working",
+      "wifi not working", "lift not working", "old furniture", "damaged",
+      "seepage", "fan not working",
+      "velai seiyala", "velai seiyavillai", "thanni illai", "thanni varala",
+      "ac velai seiyala", "current illai",
+      "வேலை செய்யவில்லை", "தண்ணீர் இல்லை"
+    ],
+    "value": [
+      "overpriced", "not worth", "waste of money", "expensive for",
+      "too costly", "hidden charges", "extra charges", "rip off", "ripoff",
+      "money waste",
+      "panam waste", "kaasu waste", "vilai athigam", "laayakku illai",
+      "பணம் வேஸ்ட்", "விலை அதிகம்"
+    ],
+    "safety": [
+      "unsafe", "not safe", "theft", "stolen", "no security", "harassment",
+      "creepy", "unsafe for women", "drunk", "fight",
+      "பாதுகாப்பு இல்லை", "thirudu", "pathukappu illai"
+    ],
+    "noise": [
+      "noisy", "too loud", "loud music", "could not sleep", "traffic noise",
+      "sathamana", "romba satham", "சத்தம்"
+    ]
+  },
+  "fraud_keywords": [
+    "scam", "fraud", "cheat", "cheated", "cheating", "fake photos",
+    "not as shown in photos", "misleading photos", "duplicate booking",
+    "refused refund", "no refund", "took money", "police complaint",
+    "mosadi", "emaatram", "emaathinaanga", "மோசடி", "ஏமாற்று"
+  ],
+  "response_indicators": [
+    "dear guest", "dear sir", "dear madam", "thank you for your feedback",
+    "thank you for staying", "we apologise", "we apologize", "team",
+    "management", "hotel response", "owner response", "regret the inconvenience",
+    "look forward to welcoming you", "response from the owner"
+  ],
+  "amenity_terms": {
+    "wifi": ["wifi", "wi-fi", "internet"],
+    "parking": ["parking", "valet"],
+    "breakfast": ["breakfast", "complimentary breakfast", "morning meal"],
+    "ac": ["ac ", "a/c", "air conditioning", "air-conditioned"],
+    "restaurant": ["restaurant", "dining", "in-house food", "food court"],
+    "pool": ["pool", "swimming"],
+    "hot_water": ["hot water", "geyser"],
+    "power_backup": ["power backup", "generator", "inverter"],
+    "lift": ["lift", "elevator"],
+    "front_desk": ["24 hour", "24-hour", "front desk", "reception"]
+  },
+  "content_keywords": [
+    "rooms", "suite", "check-in", "check in", "breakfast", "wifi", "parking",
+    "beach", "temple", "airport", "railway", "family", "couple", "business",
+    "conference", "banquet", "restaurant", "pool", "ac", "spa"
+  ],
+  "pictures": {
+    "min_expected_photos": 12,
+    "hero_min_width": 1200,
+    "hero_min_brightness": 60,
+    "hero_max_brightness": 205,
+    "analyse_hero_image": true,
+    "coverage_categories": ["rooms", "bathroom", "common_areas", "exterior", "food"]
+  },
+  "benchmarks": {
+    "_note": "Inputs for MODELED estimates only. Every figure derived from these is labelled MODELED in reports and reported at the conservative low end.",
+    "default_room_count": 20,
+    "room_count_by_price_level": {
+      "1": 14,
+      "2": 22,
+      "3": 40,
+      "4": 60
+    },
+    "default_adr_inr": 2800,
+    "adr_by_price_level": {
+      "1": 1400,
+      "2": 2600,
+      "3": 5200,
+      "4": 9500
+    },
+    "assumed_occupancy": 0.55,
+    "weekend_nights_per_month": 8,
+    "peak_nights_per_year": 18,
+    "flat_pricing_weekend_uplift_pct": {
+      "low": 0.08,
+      "high": 0.22
+    },
+    "festival_uplift_pct": {
+      "low": 0.15,
+      "high": 0.40
+    },
+    "rating_gap_adr_elasticity_per_point": {
+      "low": 0.04,
+      "high": 0.11
+    },
+    "unanswered_review_conversion_pct": {
+      "low": 0.015,
+      "high": 0.05
+    },
+    "photo_deficit_conversion_pct": {
+      "low": 0.02,
+      "high": 0.06
+    },
+    "content_gap_conversion_pct": {
+      "low": 0.01,
+      "high": 0.035
+    },
+    "channel_gap_occupancy_points": {
+      "low": 0.02,
+      "high": 0.06
+    },
+    "ota_commission_pct": 0.18
+  },
+  "ota": {
+    "manual_capture_only": true,
+    "min_seconds_between_requests_per_domain": 6,
+    "max_manual_fetches_per_hour": 20,
+    "request_timeout_seconds": 20,
+    "known_ota_domains": [
+      "booking.com",
+      "agoda.com",
+      "makemytrip.com",
+      "goibibo.com",
+      "airbnb.com",
+      "airbnb.co.in",
+      "expedia.com",
+      "hotels.com",
+      "trivago.in",
+      "cleartrip.com",
+      "yatra.com",
+      "oyorooms.com",
+      "tripadvisor.com",
+      "tripadvisor.in"
+    ]
+  },
+  "meta": {
+    "enabled": true,
+    "ad_library_country": "IN",
+    "ad_library_search_url": "https://www.facebook.com/ads/library/",
+    "graph_api_version": "v21.0",
+    "min_seconds_between_requests": 4
+  },
+  "demand_calendar": [
+    {"name": "Pongal / Thai Pongal", "start": "2026-01-14", "end": "2026-01-17", "kind": "festival", "demand": "peak", "region": "Tamil Nadu", "source": "starter"},
+    {"name": "Republic Day long weekend", "start": "2026-01-24", "end": "2026-01-26", "kind": "long_weekend", "demand": "high", "region": "India", "source": "starter"},
+    {"name": "Maha Shivaratri", "start": "2026-02-15", "end": "2026-02-15", "kind": "festival", "demand": "high", "region": "India", "source": "starter"},
+    {"name": "Tamil New Year (Puthandu)", "start": "2026-04-14", "end": "2026-04-14", "kind": "festival", "demand": "peak", "region": "Tamil Nadu", "source": "starter"},
+    {"name": "Chithirai Thiruvizha (Madurai)", "start": "2026-04-25", "end": "2026-05-05", "kind": "festival", "demand": "peak", "region": "Madurai", "source": "starter"},
+    {"name": "Summer school holidays", "start": "2026-05-01", "end": "2026-06-05", "kind": "school_holiday", "demand": "peak", "region": "Tamil Nadu", "source": "starter"},
+    {"name": "Aadi Perukku", "start": "2026-08-03", "end": "2026-08-03", "kind": "festival", "demand": "high", "region": "Tamil Nadu", "source": "starter"},
+    {"name": "Independence Day weekend", "start": "2026-08-15", "end": "2026-08-16", "kind": "long_weekend", "demand": "high", "region": "India", "source": "starter"},
+    {"name": "Vinayagar Chaturthi", "start": "2026-09-14", "end": "2026-09-14", "kind": "festival", "demand": "high", "region": "Tamil Nadu", "source": "starter"},
+    {"name": "Navratri / Golu", "start": "2026-10-11", "end": "2026-10-19", "kind": "festival", "demand": "high", "region": "Tamil Nadu", "source": "starter"},
+    {"name": "Ayudha Pooja / Vijayadashami", "start": "2026-10-19", "end": "2026-10-20", "kind": "festival", "demand": "peak", "region": "Tamil Nadu", "source": "starter"},
+    {"name": "Deepavali", "start": "2026-11-07", "end": "2026-11-09", "kind": "festival", "demand": "peak", "region": "Tamil Nadu", "source": "starter"},
+    {"name": "Karthigai Deepam", "start": "2026-12-02", "end": "2026-12-03", "kind": "festival", "demand": "high", "region": "Tamil Nadu", "source": "starter"},
+    {"name": "Christmas & New Year", "start": "2026-12-24", "end": "2027-01-02", "kind": "holiday", "demand": "peak", "region": "India", "source": "starter"}
+  ],
+  "report": {
+    "operator_name": "PropertyAudit",
+    "operator_tagline": "Independent hospitality revenue & visibility audit",
+    "operator_contact": "",
+    "retainer_offer": "Monthly audit retainer: rolling implementation of the fixes below, re-audited every 30 days with a written delta report.",
+    "retainer_price_note": "Pricing confirmed after the first implementation call.",
+    "currency_symbol": "₹"
+  }
+}
