@@ -1,0 +1,47 @@
+# PropertyAudit — single-operator deployment.
+#
+#   cp .env.example .env      # add your Google key + an access token
+#   docker compose up -d      # http://localhost:8000
+#
+# Add the weekly scheduler with:  docker compose --profile scheduler up -d
+
+services:
+  app:
+    build: .
+    image: propertyaudit:1.0.0
+    container_name: propertyaudit
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # Bound to 0.0.0.0 inside the container; the published port below is what
+      # decides who can reach it. An access token is required at this binding.
+      PROPERTYAUDIT_BIND_HOST: 0.0.0.0
+      PROPERTYAUDIT_DATA_DIR: /data
+    ports:
+      # Loopback-only by default: change to "8000:8000" ONLY behind a reverse
+      # proxy with TLS, and only with PROPERTYAUDIT_ACCESS_TOKEN set.
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - audit-data:/data
+
+  # Same image, no port. Runs the weekly batch over every saved location.
+  scheduler:
+    build: .
+    image: propertyaudit:1.0.0
+    container_name: propertyaudit-scheduler
+    restart: unless-stopped
+    profiles: ["scheduler"]
+    env_file: .env
+    environment:
+      PROPERTYAUDIT_DATA_DIR: /data
+      # Weekly, Monday 06:30 local time by default.
+      SCHEDULE_DAY: "1"
+      SCHEDULE_HOUR: "6"
+      SCHEDULE_MINUTE: "30"
+    volumes:
+      - audit-data:/data
+      - ./deploy/scheduler.sh:/app/deploy/scheduler.sh:ro
+    entrypoint: ["/usr/bin/tini", "--", "/bin/sh", "/app/deploy/scheduler.sh"]
+
+volumes:
+  audit-data:

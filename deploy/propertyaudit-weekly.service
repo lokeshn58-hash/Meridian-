@@ -1,0 +1,11 @@
+[Unit]
+Description=PropertyAudit weekly audit batch
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=audit
+Group=audit
+WorkingDirectory=/opt/propertyaudit/backend
+EnvironmentFile=/opt/propertyaudit/.env
+ExecStart=/opt/propertyaudit/.venv/bin/python -m app.cli weekly

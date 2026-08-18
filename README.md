@@ -17,20 +17,34 @@ Location  →  discover (Google Places, 8–12 query variants)
 
 ---
 
-## Quick start
+## Deploy it (v1.0.0)
+
+**On your own machine — two commands:**
 
 ```bash
-git clone <this repo> && cd PropertyAudit
-
-python3 -m venv .venv
-.venv/bin/pip install -r backend/requirements.txt
-
-cp .env.example .env          # add PROPERTYAUDIT_GOOGLE_MAPS_API_KEY
-
-cd frontend && npm install && npm run build && cd ..
-
-cd backend && ../.venv/bin/uvicorn app.main:app --port 8000
+./deploy/install.sh      # venv, dependencies, UI build, .env with a generated token
+./deploy/start.sh        # http://127.0.0.1:8000
 ```
+
+**With Docker — for a VPS or anywhere you want it running unattended:**
+
+```bash
+cp .env.example .env     # add your Google key + an access token
+docker compose up -d --build
+docker compose --profile scheduler up -d      # optional: weekly batch
+```
+
+Add `PROPERTYAUDIT_GOOGLE_MAPS_API_KEY` to `.env` for live runs. Full guide,
+including systemd units, reverse proxy, backups and the PaaS caveat:
+**[docs/DEPLOY.md](docs/DEPLOY.md)**.
+
+### Access control
+
+The app has no user accounts, which is fine on `127.0.0.1` and dangerous
+anywhere else — anyone who reached it could spend your Google API budget. So it
+**refuses to start** unauthenticated on a non-loopback interface. Set
+`PROPERTYAUDIT_ACCESS_TOKEN` (the installer generates one) and sign in with any
+username and that token as the password.
 
 Open <http://localhost:8000>. Type `ECR Chennai`, press **Run audit**.
 
@@ -260,6 +274,9 @@ backend/
       reporting/         4-page PDF, ranked CSV, cluster summary
   tests/
 frontend/                React app (audit screen, property detail, settings)
+deploy/                  install / start / backup scripts, systemd units, scheduler
+Dockerfile               multi-stage build (Node UI -> Python runtime, non-root)
+docker-compose.yml       app + optional weekly scheduler, persistent volume
 docs/
 ```
 
@@ -276,4 +293,4 @@ is a single-operator tool.
 
 **Recommended first QA step:** point it at a corridor you have already screened by hand
 and compare the output property by property before trusting it on a corridor you
-haven't.
+haven't. The post-deploy checklist in [docs/DEPLOY.md](docs/DEPLOY.md) walks through it.

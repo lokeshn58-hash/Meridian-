@@ -27,6 +27,9 @@ class EnvSettings(BaseSettings):
     # --- secrets -----------------------------------------------------------
     google_maps_api_key: str = ""
     meta_access_token: str = ""  # optional; only used for Ad Library API calls
+    # Required whenever the app is bound to anything but loopback. Any username
+    # plus this token as the password gets you in (HTTP Basic).
+    access_token: str = ""
 
     # --- storage -----------------------------------------------------------
     data_dir: Path = BACKEND_ROOT / "var"
@@ -44,6 +47,9 @@ class EnvSettings(BaseSettings):
     contact_email: str = ""
     # Allow the frontend dev server through CORS.
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+    # Interface the server reports itself as bound to, used for the startup
+    # safety check. Deployment scripts set this to match the uvicorn --host.
+    bind_host: str = "127.0.0.1"
 
     @property
     def resolved_database_url(self) -> str:

@@ -1,0 +1,15 @@
+# Weekly batch for a native deployment (the Docker path uses the scheduler
+# service in docker-compose.yml instead).
+#
+#   sudo cp deploy/propertyaudit-weekly.* /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now propertyaudit-weekly.timer
+
+[Unit]
+Description=PropertyAudit weekly audit batch
+
+[Timer]
+OnCalendar=Mon 06:30
+Persistent=true
+
+[Install]
+WantedBy=timers.target

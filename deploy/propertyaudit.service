@@ -1,0 +1,33 @@
+# systemd unit for a native VPS deployment.
+#
+#   sudo cp deploy/propertyaudit.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now propertyaudit
+#
+# Edit User, WorkingDirectory and Environment to match your install.
+
+[Unit]
+Description=PropertyAudit — hospitality revenue & visibility audits
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+User=audit
+Group=audit
+WorkingDirectory=/opt/propertyaudit
+EnvironmentFile=/opt/propertyaudit/.env
+Environment=HOST=127.0.0.1
+Environment=PORT=8000
+ExecStart=/opt/propertyaudit/deploy/start.sh
+Restart=on-failure
+RestartSec=5
+
+# The app only ever needs to write its data directory.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/propertyaudit/backend/var
+
+[Install]
+WantedBy=multi-user.target
